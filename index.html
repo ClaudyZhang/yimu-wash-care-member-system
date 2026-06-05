@@ -78,6 +78,16 @@
     outline: none; border-color: #0f3460; background: #fff;
     box-shadow: 0 0 0 3px rgba(15,52,96,0.08);
   }
+  /* 手机号验证错误态 */
+  .form-group input.phone-error {
+    border-color: #e53e3e !important; background: #fff5f5 !important;
+    box-shadow: 0 0 0 3px rgba(229,62,62,0.1) !important;
+  }
+  .form-group input.phone-ok {
+    border-color: #10b981 !important; background: #f0fdf4 !important;
+  }
+  .phone-error-msg { font-size: 12px; color: #e53e3e; margin-top: 2px; display: none; }
+  .phone-error-msg.show { display: block; }
 
   /* ===== 按钮 ===== */
   .btn {
@@ -310,7 +320,12 @@
       </div>
       <div class="form-group">
         <label>手机号 *</label>
-        <input id="c-phone" type="text" placeholder="如：139****5756">
+        <input id="c-phone" type="text" placeholder="如：139****5756" oninput="syncCardNo();clearPhoneError()" onblur="validatePhoneInput()">
+        <span class="phone-error-msg" id="phone-error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label>卡号</label>
+        <input id="c-cardno" type="text" placeholder="默认同手机号，可手动修改" oninput="this._manuallyEdited=this.value.trim()!==''">
       </div>
     </div>
     <div class="form-row">
@@ -506,8 +521,8 @@
 </div>
 
 <!-- ===== 模态框：卡凭证预览 ===== -->
-<div class="modal-overlay" id="modal-card-receipt">
-  <div class="modal">
+<div class="modal-overlay" id="modal-card-receipt" onclick="closeModal('modal-card-receipt')">
+  <div class="modal" onclick="event.stopPropagation()">
     <div class="modal-title">📋 办卡凭证预览</div>
     <div id="card-receipt-content"></div>
     <div class="modal-footer">
@@ -518,8 +533,8 @@
 </div>
 
 <!-- ===== 模态框：消费凭证预览 ===== -->
-<div class="modal-overlay" id="modal-consume-receipt">
-  <div class="modal">
+<div class="modal-overlay" id="modal-consume-receipt" onclick="closeModal('modal-consume-receipt')">
+  <div class="modal" onclick="event.stopPropagation()">
     <div class="modal-title">📋 消费凭证预览</div>
     <div id="consume-receipt-content"></div>
     <div class="modal-footer">
@@ -530,8 +545,8 @@
 </div>
 
 <!-- ===== 模态框：消费明细 ===== -->
-<div class="modal-overlay" id="modal-tx-detail">
-  <div class="modal" style="max-width:600px">
+<div class="modal-overlay" id="modal-tx-detail" onclick="closeModal('modal-tx-detail')">
+  <div class="modal" style="max-width:600px" onclick="event.stopPropagation()">
     <div class="modal-title" id="tx-detail-title">📋 消费明细</div>
     <div id="tx-detail-content"></div>
     <div class="modal-footer">
@@ -670,8 +685,9 @@ function loadExistingCard() {
 }
 
 function clearCardForm() {
-  ['c-name','c-phone','c-addr','c-amount','c-gift','c-pkg-name','c-balance','c-current-balance'].forEach(id => {
-    document.getElementById(id).value = '';
+  ['c-name','c-phone','c-cardno','c-addr','c-amount','c-gift','c-pkg-name','c-balance','c-current-balance'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; if (id === 'c-cardno') el._manuallyEdited = false; }
   });
   document.getElementById('c-fee').value = '0';
   document.getElementById('c-operator').value = '1015';
@@ -681,9 +697,105 @@ function clearCardForm() {
   document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
 }
 
+function syncCardNo() {
+  const phoneEl = document.getElementById('c-phone');
+  const cardNoEl = document.getElementById('c-cardno');
+  // 只有当卡号是空的或与上次手机号同步时，才自动填充
+  if (!cardNoEl._manuallyEdited) {
+    cardNoEl.value = phoneEl.value;
+  }
+}
+
+// ==================== 手机号验证排错机制 ====================
+function clearPhoneError() {
+  const el = document.getElementById('c-phone');
+  const msg = document.getElementById('phone-error-msg');
+  if (el) el.classList.remove('phone-error', 'phone-ok');
+  if (msg) msg.classList.remove('show');
+}
+
+function showPhoneError(msg) {
+  const el = document.getElementById('c-phone');
+  const msgel = document.getElementById('phone-error-msg');
+  if (el) { el.classList.remove('phone-ok'); el.classList.add('phone-error'); }
+  if (msgel) { msgel.textContent = msg; msgel.classList.add('show'); }
+}
+
+function showPhoneOk() {
+  const el = document.getElementById('c-phone');
+  const msgel = document.getElementById('phone-error-msg');
+  if (el) { el.classList.remove('phone-error'); el.classList.add('phone-ok'); }
+  if (msgel) msgel.classList.remove('show');
+}
+
+function validatePhoneInput() {
+  const input = document.getElementById('c-phone');
+  if (!input) return true;
+  let phone = input.value;
+
+  // 空的就跳过（提交时再校验）
+  if (!phone.trim()) { clearPhoneError(); return false; }
+
+  // 排错1：自动清除所有非数字字符（空格、横线、括号等）
+  var cleaned = phone.replace(/\D/g, '');
+  if (cleaned !== phone) {
+    phone = cleaned;
+    input.value = phone;
+  }
+
+  // 排错2：检查长度
+  if (phone.length === 0) { clearPhoneError(); return false; }
+  if (phone.length < 11) {
+    showPhoneError('手机号不足11位，当前仅' + phone.length + '位');
+    return false;
+  }
+  if (phone.length > 11) {
+    // 可能是带国际区号，取最后11位
+    phone = phone.slice(-11);
+    input.value = phone;
+  }
+
+  // 排错3：必须1开头
+  if (phone.charAt(0) !== '1') {
+    showPhoneError('手机号必须以"1"开头');
+    return false;
+  }
+
+  // 排错4：第二位必须是3-9
+  var second = phone.charAt(1);
+  if (second < '3' || second > '9') {
+    showPhoneError('手机号第二位必须为3-9（当前：' + second + '）');
+    return false;
+  }
+
+  // 排错5：不能全是相同数字（如11111111111）
+  if (/^(\d)\1{10}$/.test(phone)) {
+    showPhoneError('请填写正确的手机号');
+    return false;
+  }
+
+  showPhoneOk();
+  return true;
+}
+
+// 供外部调用的统一校验入口（用于提交前验证）
+function validatePhone(phone) {
+  if (!phone || !phone.trim()) return { valid: false, phone: '', error: '请填写手机号' };
+  var cleaned = phone.replace(/\D/g, '');
+  if (cleaned.length > 11) cleaned = cleaned.slice(-11);
+  if (cleaned.length < 11) return { valid: false, phone: cleaned, error: '手机号不足11位，当前仅' + cleaned.length + '位' };
+  if (cleaned.charAt(0) !== '1') return { valid: false, phone: cleaned, error: '手机号必须以"1"开头' };
+  var second = cleaned.charAt(1);
+  if (second < '3' || second > '9') return { valid: false, phone: cleaned, error: '手机号第二位必须为3-9' };
+  if (/^(\d)\1{10}$/.test(cleaned)) return { valid: false, phone: cleaned, error: '请填写正确的手机号' };
+  return { valid: true, phone: cleaned, error: '' };
+}
+
 function saveCard() {
+  try {
   const name = document.getElementById('c-name').value.trim();
-  const phone = document.getElementById('c-phone').value.trim();
+  let phone = document.getElementById('c-phone').value.trim();
+  const cardNo = (document.getElementById('c-cardno').value.trim()) || phone;
   const amount = parseFloat(document.getElementById('c-amount').value) || 0;
   const gift = parseFloat(document.getElementById('c-gift').value) || 0;
   const fee = parseFloat(document.getElementById('c-fee').value) || 0;
@@ -693,7 +805,15 @@ function saveCard() {
   const validity = document.getElementById('c-validity').value;
 
   if (!name) { alert('请填写客户姓名'); return; }
-  if (!phone) { alert('请填写手机号'); return; }
+  var phoneResult = validatePhone(phone);
+  if (!phoneResult.valid) {
+    showPhoneError(phoneResult.error);
+    document.getElementById('c-phone').focus();
+    return;
+  }
+  // 使用清理后的手机号
+  phone = phoneResult.phone;
+  document.getElementById('c-phone').value = phone;
   if (amount <= 0) { alert('请填写充值金额'); return; }
 
   const now = new Date();
@@ -709,7 +829,7 @@ function saveCard() {
     }
     const member = {
       id: 'm' + Date.now(),
-      name, phone,
+      name, phone, cardNo,
       gender: document.getElementById('c-gender').value,
       address: document.getElementById('c-addr').value,
       balance: amount + gift,
@@ -720,7 +840,7 @@ function saveCard() {
     };
     store.members.push(member);
     const rec = {
-      id: 'cr' + Date.now(), memberId: member.id, memberName: name, phone,
+      id: 'cr' + Date.now(), memberId: member.id, memberName: name, phone, cardNo,
       type: 'new', pkgName, amount, gift, fee, balance: member.balance,
       operator, createdAt: dateStr, validity
     };
@@ -730,8 +850,6 @@ function saveCard() {
     alert(`✅ 办卡成功！卡内余额：¥${member.balance.toFixed(2)}`);
     renderAll();
     clearCardForm();
-    // 自动打印预览
-    previewReceipt('card', rec.id);
   } else {
     // 充值
     const memberId = document.getElementById('c-existing-card').value;
@@ -750,7 +868,10 @@ function saveCard() {
     alert(`✅ 充值成功！当前余额：¥${m.balance.toFixed(2)}`);
     renderAll();
     clearCardForm();
-    previewReceipt('card', rec.id);
+  }
+  switchTab('dashboard');
+  } catch(e) {
+    alert('操作出错：' + e.message);
   }
 }
 
@@ -1057,7 +1178,7 @@ function genCardReceiptHTML(rec) {
     <div>电话:${rec.phone}</div>
     <div>地址:${member?.address||''}</div>
     <div class="r-divider"></div>
-    <div>卡号:${rec.phone}</div>
+    <div>卡号:${rec.cardNo || rec.phone}</div>
     <div>名称:${rec.pkgName}</div>
     <div class="r-row"><span>工本费:</span><span>${(rec.fee||0).toFixed(2)}元</span></div>
     <div class="r-row"><span>卡内余额:</span><span>${rec.balance.toFixed(2)}元</span></div>
@@ -1195,7 +1316,14 @@ function getMember(id) {
 // ==================== 预览相关 ====================
 function previewCardReceipt() {
   const name = document.getElementById('c-name').value.trim();
-  const phone = document.getElementById('c-phone').value.trim();
+  var rawPhone = document.getElementById('c-phone').value.trim();
+  var phoneResult = validatePhone(rawPhone);
+  // 如果手机号为空，允许预览（使用占位符），否则必须验证通过
+  if (rawPhone && !phoneResult.valid) {
+    showPhoneError(phoneResult.error);
+    return;
+  }
+  var phone = phoneResult.valid ? phoneResult.phone : rawPhone;
   const amount = parseFloat(document.getElementById('c-amount').value) || 0;
   const gift = parseFloat(document.getElementById('c-gift').value) || 0;
   const fee = parseFloat(document.getElementById('c-fee').value) || 0;
@@ -1208,8 +1336,10 @@ function previewCardReceipt() {
     String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' +
     String(now.getMinutes()).padStart(2,'0');
 
+  const cardNo = document.getElementById('c-cardno')?.value.trim() || phone;
   const mockRec = {
     id: 'preview', memberId: null, memberName: name||'（姓名）', phone: phone||'（手机号）',
+    cardNo: cardNo||phone||'（手机号）',
     pkgName, amount, gift, fee, balance, operator, createdAt: nowStr, validity
   };
   document.getElementById('card-receipt-content').innerHTML = genCardReceiptHTML(mockRec);
