@@ -35,44 +35,46 @@
   .tab.active { color: #0f3460; border-bottom-color: #0f3460; font-weight: 700; }
 
   /* ===== 页面主体 ===== */
-  .page { display: none; padding: 24px; }
+  .page { display: none; padding: 24px; padding-bottom: 40px; }
   .page.active { display: block; }
 
   /* ===== 统计卡片 ===== */
   .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
   .stat-card {
     background: #fff; border-radius: 12px; padding: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     border-left: 4px solid #0f3460;
   }
-  .stat-card:nth-child(2) { border-left-color: #e94560; }
-  .stat-card:nth-child(3) { border-left-color: #f59e0b; }
+  .stat-card:nth-child(2) { border-left-color: #2563eb; }
+  .stat-card:nth-child(3) { border-left-color: #e94560; }
   .stat-card:nth-child(4) { border-left-color: #10b981; }
-  .stat-card .label { font-size: 12px; color: #999; margin-bottom: 8px; }
+  .stat-card .label { font-size: 12px; color: #888; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
   .stat-card .value { font-size: 28px; font-weight: 700; color: #1a1a2e; }
   .stat-card .unit { font-size: 14px; color: #666; margin-left: 4px; }
 
   /* ===== 表单卡片 ===== */
   .card {
     background: #fff; border-radius: 12px; padding: 24px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05); margin-bottom: 20px;
+    border: 1px solid #f0f2f5;
   }
   .card-title {
     font-size: 16px; font-weight: 700; color: #1a1a2e;
     margin-bottom: 20px; padding-bottom: 12px;
-    border-bottom: 1px solid #f0f2f5;
+    border-bottom: 2px solid #e8ecf0;
     display: flex; align-items: center; gap: 8px;
   }
   .card-title::before { content: ''; width: 4px; height: 18px; background: #0f3460; border-radius: 2px; display: inline-block; }
 
   .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
   .form-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+  .form-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
   .form-group { display: flex; flex-direction: column; gap: 6px; }
   .form-group label { font-size: 13px; color: #555; font-weight: 500; }
   .form-group input, .form-group select, .form-group textarea {
-    border: 1px solid #e0e4e8; border-radius: 8px; padding: 9px 12px;
-    font-size: 14px; font-family: inherit; transition: border-color 0.2s;
-    background: #fafbfc;
+    border: 1px solid #d0d5dd; border-radius: 8px; padding: 9px 12px;
+    font-size: 14px; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
   }
   .form-group input:focus, .form-group select:focus {
     outline: none; border-color: #0f3460; background: #fff;
@@ -109,9 +111,9 @@
 
   /* ===== 表格 ===== */
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { background: #f8fafc; padding: 12px 14px; text-align: left; font-weight: 600; color: #555; font-size: 12px; border-bottom: 2px solid #eee; }
-  td { padding: 12px 14px; border-bottom: 1px solid #f0f2f5; color: #333; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f1f5f9; padding: 12px 14px; text-align: left; font-weight: 600; color: #475569; font-size: 12px; border-bottom: 2px solid #e2e8f0; white-space: nowrap; }
+  td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; color: #334155; }
   tr:hover td { background: #f8fafc; }
   .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
   .badge-green { background: #d1fae5; color: #065f46; }
@@ -121,8 +123,8 @@
 
   /* ===== 搜索栏 ===== */
   .search-bar { display: flex; gap: 12px; margin-bottom: 20px; align-items: center; flex-wrap: wrap; }
-  .search-bar input { flex: 1; min-width: 200px; padding: 10px 14px; border: 1px solid #e0e4e8; border-radius: 8px; font-size: 14px; font-family: inherit; }
-  .search-bar input:focus { outline: none; border-color: #0f3460; }
+  .search-bar input { flex: 1; min-width: 200px; padding: 10px 14px; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; }
+  .search-bar input:focus { outline: none; border-color: #0f3460; box-shadow: 0 0 0 3px rgba(15,52,96,0.08); }
 
   /* ===== 储值套餐卡片 ===== */
   .package-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
@@ -130,6 +132,8 @@
     background: linear-gradient(135deg, #f8fafc, #eef2ff);
     border: 2px solid #e0e7ff; border-radius: 12px; padding: 16px;
     text-align: center; cursor: pointer; transition: all 0.2s;
+    min-height: 130px;
+    display: flex; flex-direction: column; justify-content: center;
   }
   .pkg-card:hover, .pkg-card.selected {
     border-color: #0f3460; background: linear-gradient(135deg, #eef2ff, #dbeafe);
@@ -200,7 +204,7 @@
   .items-table .del-btn { color: #ef4444; cursor: pointer; border: none; background: none; font-size: 16px; }
 
   /* 底部操作按钮栏 */
-  .action-bar { display: flex; gap: 12px; justify-content: flex-end; margin-top: 16px; padding-top: 16px; border-top: 1px solid #f0f2f5; }
+  .action-bar { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e0e4e8; }
 
   /* 余额不足提示 */
   .balance-warn { color: #ef4444; font-size: 12px; margin-top: 4px; }
@@ -221,8 +225,11 @@
   .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
   .empty-state p { font-size: 14px; }
 
-  /* 消费项目输入行 */
-  .item-input-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 2fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+  /* 消费项目输入行 —— 自适应滚动 */
+  #items-container { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .item-input-row { display: grid; grid-template-columns: 160px 90px 100px 90px 70px 160px auto; gap: 10px; align-items: end; margin-bottom: 10px; min-width: 760px; }
+  .item-input-row .del-btn { width: 34px; height: 38px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; color: #ef4444; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .item-input-row .del-btn:hover { background: #fef2f2; border-color: #ef4444; }
 </style>
 <!-- 条形码使用本地 JsBarcode 库生成（已下载到项目目录） -->
 <script src="JsBarcode.all.min.js"></script>
@@ -260,13 +267,14 @@
     <div class="stat-card">
       <div class="label">总储值金额</div>
       <div class="value" id="stat-total">¥0</div>
+      <div class="label" style="font-size:11px;margin-top:4px;color:#666" id="stat-total-sub">总充值金额 ¥0</div>
     </div>
     <div class="stat-card">
       <div class="label">总消费金额</div>
       <div class="value" id="stat-consumed">¥0</div>
     </div>
     <div class="stat-card">
-      <div class="label">卡内总余额</div>
+      <div class="label">总储值余额</div>
       <div class="value" id="stat-balance">¥0</div>
     </div>
   </div>
@@ -305,7 +313,12 @@
 
   <div class="card">
     <div class="card-title">办卡 / 充值信息</div>
-    <div class="form-row">
+    <div class="form-row-4">
+      <div class="form-group">
+        <label>手机号 *</label>
+        <input id="c-phone" type="text" placeholder="如：13912345678" oninput="syncCardNo();clearPhoneError()" onblur="validatePhoneInput()">
+        <span class="phone-error-msg" id="phone-error-msg"></span>
+      </div>
       <div class="form-group">
         <label>姓名 *</label>
         <input id="c-name" type="text" placeholder="客户姓名">
@@ -319,13 +332,8 @@
         </select>
       </div>
       <div class="form-group">
-        <label>手机号 *</label>
-        <input id="c-phone" type="text" placeholder="如：139****5756" oninput="syncCardNo();clearPhoneError()" onblur="validatePhoneInput()">
-        <span class="phone-error-msg" id="phone-error-msg"></span>
-      </div>
-      <div class="form-group">
         <label>卡号</label>
-        <input id="c-cardno" type="text" placeholder="默认同手机号，可手动修改" oninput="this._manuallyEdited=this.value.trim()!==''">
+        <input id="c-cardno" type="text" placeholder="默认 VIP+手机号，可手动修改" oninput="this._manuallyEdited=this.value.trim()!==''">
       </div>
     </div>
     <div class="form-row">
@@ -555,23 +563,138 @@
   </div>
 </div>
 
+<!-- ===== 模态框：会员明细 ===== -->
+<div class="modal-overlay" id="modal-member-history" onclick="closeModal('modal-member-history')">
+  <div class="modal" style="max-width:700px" onclick="event.stopPropagation()">
+    <div class="modal-title" id="member-history-title">📋 会员明细</div>
+    <div id="member-history-content"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-member-history')">关闭</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 隐藏打印区域 ===== -->
 <div id="print-area" style="display:none"></div>
 
 <script>
-// ==================== 数据存储 ====================
-let store = {
-  members: JSON.parse(localStorage.getItem('members') || '[]'),
-  transactions: JSON.parse(localStorage.getItem('transactions') || '[]'),
-  cardRecords: JSON.parse(localStorage.getItem('cardRecords') || '[]'),
-  seq: parseInt(localStorage.getItem('seq') || '0')
-};
+// ==================== IndexedDB 数据存储 ====================
+const DB_NAME = 'yimuWashCare';
+const DB_VERSION = 1;
+const STORES = ['members', 'transactions', 'cardRecords', 'meta'];
 
-function saveStore() {
-  localStorage.setItem('members', JSON.stringify(store.members));
-  localStorage.setItem('transactions', JSON.stringify(store.transactions));
-  localStorage.setItem('cardRecords', JSON.stringify(store.cardRecords));
-  localStorage.setItem('seq', store.seq);
+let db = null;
+let store = { members: [], transactions: [], cardRecords: [], seq: 0 };
+
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      STORES.forEach(s => {
+        if (!d.objectStoreNames.contains(s)) {
+          if (s === 'meta') d.createObjectStore(s, { keyPath: 'key' });
+          else d.createObjectStore(s, { keyPath: 'id' });
+        }
+      });
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(db); };
+    req.onerror = e => reject(e.target.error);
+  });
+}
+
+// 通用：清空并写入整个列表
+function dbPutAll(storeName, items) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    const os = tx.objectStore(storeName);
+    os.clear();
+    items.forEach(item => os.put(item));
+    tx.oncomplete = resolve;
+    tx.onerror = e => reject(e.target.error);
+  });
+}
+
+// 通用：读取整个列表
+function dbGetAll(storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readonly');
+    const req = tx.objectStore(storeName).getAll();
+    req.onsuccess = e => resolve(e.target.result || []);
+    req.onerror = e => reject(e.target.error);
+  });
+}
+
+// 读取 meta（seq 等标量值）
+function dbGetMeta(key) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('meta', 'readonly');
+    const req = tx.objectStore('meta').get(key);
+    req.onsuccess = e => resolve(e.target.result ? e.target.result.value : null);
+    req.onerror = e => reject(e.target.error);
+  });
+}
+
+// 写入 meta
+function dbPutMeta(key, value) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('meta', 'readwrite');
+    tx.objectStore('meta').put({ key, value });
+    tx.oncomplete = resolve;
+    tx.onerror = e => reject(e.target.error);
+  });
+}
+
+// 加载所有数据到内存 store
+async function loadStore() {
+  // 优先从 IndexedDB 读取
+  const [members, transactions, cardRecords, seq] = await Promise.all([
+    dbGetAll('members'),
+    dbGetAll('transactions'),
+    dbGetAll('cardRecords'),
+    dbGetMeta('seq')
+  ]);
+
+  // 若 IndexedDB 为空，尝试从旧 localStorage 迁移
+  if (members.length === 0 && localStorage.getItem('members')) {
+    store.members     = JSON.parse(localStorage.getItem('members') || '[]');
+    store.transactions= JSON.parse(localStorage.getItem('transactions') || '[]');
+    store.cardRecords = JSON.parse(localStorage.getItem('cardRecords') || '[]');
+    store.seq         = parseInt(localStorage.getItem('seq') || '0');
+    await saveStore();
+    // 迁移完成后清除旧 localStorage
+    ['members','transactions','cardRecords','seq'].forEach(k => localStorage.removeItem(k));
+  } else {
+    store.members      = members;
+    store.transactions = transactions;
+    store.cardRecords  = cardRecords;
+    store.seq          = seq !== null ? seq : 0;
+  }
+}
+
+// 保存内存 store 到 IndexedDB（fire-and-forget 即可，不阻塞 UI）
+async function saveStore() {
+  try {
+    await Promise.all([
+      dbPutAll('members',      store.members),
+      dbPutAll('transactions', store.transactions),
+      dbPutAll('cardRecords',  store.cardRecords),
+      dbPutMeta('seq',         store.seq)
+    ]);
+  } catch(e) {
+    // IndexedDB 写入失败，静默处理（fire-and-forget）
+  }
+}
+
+// 统一日期时间格式函数（YYYY-MM-DD HH:MM:SS）
+function formatDateTime(d) {
+  const y = d.getFullYear();
+  const M = String(d.getMonth()+1).padStart(2,'0');
+  const D = String(d.getDate()).padStart(2,'0');
+  const h = String(d.getHours()).padStart(2,'0');
+  const m = String(d.getMinutes()).padStart(2,'0');
+  const s = String(d.getSeconds()).padStart(2,'0');
+  return y + '-' + M + '-' + D + ' ' + h + ':' + m + ':' + s;
 }
 
 // ==================== 储值套餐定义 ====================
@@ -679,6 +802,7 @@ function loadExistingCard() {
     document.getElementById('c-name').value = m.name;
     document.getElementById('c-phone').value = m.phone;
     document.getElementById('c-gender').value = m.gender || '女';
+    document.getElementById('c-cardno').value = m.cardNo || m.phone;
     document.getElementById('c-current-balance').value = m.balance.toFixed(2);
     calcCard();
   }
@@ -694,6 +818,9 @@ function clearCardForm() {
   document.getElementById('c-gender').value = '女';
   document.getElementById('c-type').value = 'new';
   document.getElementById('existing-card-row').style.display = 'none';
+  document.getElementById('c-name').readOnly = false;
+  document.getElementById('c-phone').readOnly = false;
+  document.getElementById('c-gender').disabled = false;
   document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
 }
 
@@ -702,7 +829,7 @@ function syncCardNo() {
   const cardNoEl = document.getElementById('c-cardno');
   // 只有当卡号是空的或与上次手机号同步时，才自动填充
   if (!cardNoEl._manuallyEdited) {
-    cardNoEl.value = phoneEl.value;
+    cardNoEl.value = phoneEl.value ? 'VIP' + phoneEl.value : '';
   }
 }
 
@@ -733,8 +860,12 @@ function validatePhoneInput() {
   if (!input) return true;
   let phone = input.value;
 
-  // 空的就跳过（提交时再校验）
-  if (!phone.trim()) { clearPhoneError(); return false; }
+  // 空的就跳过（提交时再校验）；若之前自动填充锁定了表单，则重置
+  if (!phone.trim()) {
+    clearPhoneError();
+    if (document.getElementById('c-name').readOnly) clearCardForm();
+    return false;
+  }
 
   // 排错1：自动清除所有非数字字符（空格、横线、括号等）
   var cleaned = phone.replace(/\D/g, '');
@@ -775,7 +906,31 @@ function validatePhoneInput() {
   }
 
   showPhoneOk();
+  // 有效手机号 → 自动搜索已注册会员并填充
+  autoSearchMemberByPhone(phone);
   return true;
+}
+
+// 根据手机号自动搜索已有会员并填充表单
+function autoSearchMemberByPhone(phone) {
+  const m = store.members.find(m => m.phone === phone);
+  if (!m) return; // 新客户，不处理
+
+  // 锁定基本字段（loadExistingCard 负责填充 name/phone/gender/balance）
+  document.getElementById('c-name').readOnly = true;
+  document.getElementById('c-phone').readOnly = true;
+  document.getElementById('c-gender').disabled = true;
+  // 填充 loadExistingCard 不覆盖的字段
+  document.getElementById('c-cardno').value = m.cardNo || phone;
+  document.getElementById('c-addr').value = m.address || '';
+
+  // 切换到"已有卡充值"模式（populateMemberSelects 在 toggleCardType 内同步调用）
+  document.getElementById('c-type').value = 'recharge';
+  toggleCardType();
+
+  // 选中会员 → loadExistingCard 负责填充 name/phone/gender/balance
+  document.getElementById('c-existing-card').value = m.id;
+  loadExistingCard();
 }
 
 // 供外部调用的统一校验入口（用于提交前验证）
@@ -817,9 +972,7 @@ function saveCard() {
   if (amount <= 0) { alert('请填写充值金额'); return; }
 
   const now = new Date();
-  const dateStr = now.getFullYear() + ' ' + String(now.getMonth()+1).padStart(2,'0') + '-' +
-    String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' +
-    String(now.getMinutes()).padStart(2,'0');
+  const dateStr = formatDateTime(now);
 
   if (type === 'new') {
     // 检查是否已有卡
@@ -859,6 +1012,7 @@ function saveCard() {
     m.totalCharged += amount;
     const rec = {
       id: 'cr' + Date.now(), memberId: m.id, memberName: m.name, phone: m.phone,
+      cardNo: m.cardNo || m.phone,
       type: 'recharge', pkgName, amount, gift, fee, balance: m.balance,
       operator, createdAt: dateStr, validity
     };
@@ -879,7 +1033,7 @@ function saveCard() {
 function populateMemberSelects() {
   const existing = document.getElementById('c-existing-card');
   const conMember = document.getElementById('con-member');
-  const opts = store.members.map(m => `<option value="${m.id}">${m.name}（${m.phone}）余额¥${m.balance.toFixed(2)}</option>`).join('');
+  const opts = store.members.map(m => `<option value="${m.id}">${m.cardNo || m.phone}</option>`).join('');
   existing.innerHTML = '<option value="">-- 选择会员 --</option>' + opts;
   conMember.innerHTML = '<option value="">-- 搜索/选择会员 --</option>' + opts;
 }
@@ -918,7 +1072,8 @@ function addItem() {
       <input type="number" value="1" min="1" id="item-qty-${idx}" oninput="calcConsume()"></div>
     <div class="form-group"><label>瑕疵</label>
       <input type="text" placeholder="如：红渍|咖啡渍" id="item-flaw-${idx}"></div>
-    <button class="del-btn" onclick="removeItem(${idx})" title="删除">✕</button>
+    <div class="form-group"><label style="font-size:11px;white-space:nowrap;color:#e94560;font-weight:bold" title="移除不需要的衣物行">移除</label>
+      <button class="del-btn" onclick="removeItem(${idx})" title="移除不需要的衣物行">✕</button></div>
   `;
   container.appendChild(div);
   calcConsume();
@@ -1000,9 +1155,7 @@ function saveConsume() {
   }
 
   const now = new Date();
-  const dateStr = now.getFullYear() + ' ' + String(now.getMonth()+1).padStart(2,'0') + ' ' +
-    String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' +
-    String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0');
+  const dateStr = formatDateTime(now);
   const seq = 'X' + String(++store.seq).padStart(5,'0');
   const prevBalance = m.balance;
   m.balance -= total;
@@ -1028,12 +1181,14 @@ function saveConsume() {
 // ==================== 统计 ====================
 function updateStats() {
   document.getElementById('stat-members').innerHTML = store.members.length + '<span class="unit">人</span>';
-  const totalCharged = store.members.reduce((s,m)=>s+m.totalCharged,0);
+  const totalCharged = store.cardRecords.reduce((s,r)=>s+(r.amount||0)+(r.gift||0),0);
+  const totalPaid = store.cardRecords.reduce((s,r)=>s+(r.amount||0),0);
   const totalConsumed = store.members.reduce((s,m)=>s+m.totalConsumed,0);
   const totalBalance = store.members.reduce((s,m)=>s+m.balance,0);
-  document.getElementById('stat-total').textContent = '¥' + totalCharged.toFixed(0);
-  document.getElementById('stat-consumed').textContent = '¥' + totalConsumed.toFixed(0);
-  document.getElementById('stat-balance').textContent = '¥' + totalBalance.toFixed(0);
+  document.getElementById('stat-total').textContent = '¥' + totalCharged.toFixed(2);
+  document.getElementById('stat-total-sub').innerHTML = '总充值金额 <b style="color:#2563eb">¥' + totalPaid.toFixed(2) + '</b>';
+  document.getElementById('stat-consumed').textContent = '¥' + totalConsumed.toFixed(2);
+  document.getElementById('stat-balance').textContent = '¥' + totalBalance.toFixed(2);
 }
 
 function renderRecentCards() {
@@ -1046,7 +1201,7 @@ function renderRecentCards() {
   tbody.innerHTML = recent.map(r => `
     <tr>
       <td>${r.memberName}</td>
-      <td style="font-size:12px;color:#666">${r.phone}</td>
+      <td style="font-size:12px;color:#666">${(store.members.find(m=>m.id===r.memberId)?.cardNo||r.phone)}</td>
       <td><span class="badge badge-blue">${r.pkgName}</span></td>
       <td style="color:#10b981;font-weight:600">¥${r.balance.toFixed(2)}</td>
       <td style="font-size:12px;color:#999">${r.createdAt.slice(0,10)}</td>
@@ -1076,7 +1231,7 @@ function renderMemberTable() {
   const tbody = document.getElementById('member-table');
   const q = (document.getElementById('member-search')?.value || '').toLowerCase();
   const filtered = store.members.filter(m =>
-    !q || m.name.toLowerCase().includes(q) || m.phone.includes(q)
+    !q || m.name.toLowerCase().includes(q) || m.phone.includes(q) || (m.cardNo||'').includes(q)
   );
   if (filtered.length === 0) {
     tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#999;padding:40px">暂无会员记录</td></tr>';
@@ -1090,7 +1245,7 @@ function renderMemberTable() {
     else if (m.totalCharged >= 2000) { level = 2; levelName = '银卡会员'; }
     return `
     <tr>
-      <td style="font-size:12px;color:#666">${m.phone}</td>
+      <td style="font-size:12px;color:#666">${m.cardNo||m.phone}</td>
       <td style="font-weight:600">${m.name}</td>
       <td>${m.gender||'未知'}</td>
       <td>${m.phone}</td>
@@ -1138,12 +1293,13 @@ function renderConsumeHistory() {
 
 // ==================== 快捷操作 ====================
 function quickRecharge(memberId) {
+  // 先切换 tab（switchTab 内部会调用 populateMemberSelects 填充下拉框）
+  switchTab('card');
   document.getElementById('c-type').value = 'recharge';
   toggleCardType();
   const existing = document.getElementById('c-existing-card');
   existing.value = memberId;
   loadExistingCard();
-  switchTab('card');
 }
 
 function viewMemberHistory(memberId) {
@@ -1151,15 +1307,55 @@ function viewMemberHistory(memberId) {
   if (!m) return;
   const txns = store.transactions.filter(t => t.memberId === memberId);
   const cards = store.cardRecords.filter(r => r.memberId === memberId);
-  let msg = `【${m.name}】会员明细\n`;
-  msg += `当前余额：¥${m.balance.toFixed(2)}\n`;
-  msg += `累计充值：¥${m.totalCharged.toFixed(2)}\n`;
-  msg += `累计消费：¥${m.totalConsumed.toFixed(2)}\n\n`;
-  msg += `--- 充值记录 ---\n`;
-  cards.forEach(c => { msg += `${c.createdAt}: +¥${c.amount} 赠¥${c.gift}\n`; });
-  msg += `\n--- 消费记录 ---\n`;
-  txns.forEach(t => { msg += `${t.createdAt}: ${t.seq} -¥${t.total.toFixed(2)}\n`; });
-  alert(msg);
+
+  document.getElementById('member-history-title').textContent = '📋 会员明细 — ' + m.name;
+  let html = `<div style="font-size:13px;margin-bottom:12px;display:flex;gap:24px;flex-wrap:wrap">
+    <span>卡号：<b>${m.cardNo||m.phone}</b></span>
+    <span>手机：${m.phone}</span>
+    <span>余额：<b style="color:#10b981">¥${m.balance.toFixed(2)}</b></span>
+    <span>累计充值：¥${m.totalCharged.toFixed(2)}</span>
+    <span>累计消费：<span style="color:#e94560">¥${m.totalConsumed.toFixed(2)}</span></span>
+  </div>`;
+
+  // 充值记录
+  html += `<div style="font-weight:600;font-size:13px;margin-bottom:6px;color:#0f3460">充值记录（${cards.length}笔）</div>`;
+  if (cards.length === 0) {
+    html += '<div style="color:#999;font-size:12px;margin-bottom:12px">暂无充值记录</div>';
+  } else {
+    html += `<div class="table-wrap" style="max-height:200px;overflow:auto;margin-bottom:12px">
+      <table style="font-size:12px">
+        <thead><tr><th>时间</th><th>套餐</th><th>充值金额</th><th>赠送金额</th><th>实收</th><th>余额</th><th>操作员</th></tr></thead>
+        <tbody>${cards.map(c => `<tr>
+          <td>${c.createdAt}</td><td>${c.pkgName}</td>
+          <td style="color:#10b981">¥${c.amount.toFixed(2)}</td>
+          <td style="color:#f59e0b">¥${(c.gift||0).toFixed(2)}</td>
+          <td>¥${((c.fee||0)+c.amount).toFixed(2)}</td>
+          <td>¥${c.balance.toFixed(2)}</td>
+          <td>${c.operator||'-'}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+
+  // 消费记录
+  html += `<div style="font-weight:600;font-size:13px;margin-bottom:6px;color:#0f3460">消费记录（${txns.length}笔）</div>`;
+  if (txns.length === 0) {
+    html += '<div style="color:#999;font-size:12px">暂无消费记录</div>';
+  } else {
+    html += `<div class="table-wrap" style="max-height:200px;overflow:auto">
+      <table style="font-size:12px">
+        <thead><tr><th>编号</th><th>时间</th><th>件数</th><th>金额</th><th>余额</th><th>操作员</th></tr></thead>
+        <tbody>${txns.map(t => `<tr>
+          <td style="color:#0f3460">${t.seq}</td><td>${t.createdAt}</td>
+          <td>${t.count}件</td>
+          <td style="color:#e94560;font-weight:600">¥${t.total.toFixed(2)}</td>
+          <td>¥${t.balance.toFixed(2)}</td>
+          <td>${t.operator||'-'}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+
+  document.getElementById('member-history-content').innerHTML = html;
+  document.getElementById('modal-member-history').classList.add('show');
 }
 
 // ==================== 小票生成 ====================
@@ -1178,7 +1374,7 @@ function genCardReceiptHTML(rec) {
     <div>电话:${rec.phone}</div>
     <div>地址:${member?.address||''}</div>
     <div class="r-divider"></div>
-    <div>卡号:${rec.cardNo || rec.phone}</div>
+    <div>卡号:${rec.cardNo || (store.members.find(m=>m.id===rec.memberId)||{}).cardNo || rec.phone}</div>
     <div>名称:${rec.pkgName}</div>
     <div class="r-row"><span>工本费:</span><span>${(rec.fee||0).toFixed(2)}元</span></div>
     <div class="r-row"><span>卡内余额:</span><span>${rec.balance.toFixed(2)}元</span></div>
@@ -1248,7 +1444,7 @@ function genConsumeReceiptHTML(trans) {
     <div style="font-weight:bold">交易总额:${trans.total.toFixed(2)}</div>
     <div class="r-divider"></div>
     <div>卡支付:${trans.total.toFixed(2)}元</div>
-    <div>卡号:${maskPhone(trans.phone)}</div>
+    <div>卡号:${(store.members.find(m=>m.id===trans.memberId)?.cardNo||maskPhone(trans.phone))}</div>
     <div>余额:${trans.balance.toFixed(2)}元</div>
     <div class="r-divider"></div>
     <div style="font-size:11px">店员:${trans.operator||'1015'}  店号:${trans.shopNo||'0015'}</div>
@@ -1302,7 +1498,7 @@ function renderBarcodeInContainer(container, seqNo) {
       placeholder.appendChild(img);
       return;
     } catch(e) {
-      console.warn("JsBarcode渲染失败", e);
+      // JsBarcode渲染失败，继续使用文字替代
     }
   }
   // JsBarcode不可用，显示文字替代
@@ -1496,6 +1692,7 @@ function loadReceiptData() {
 
 // ==================== 标签页切换 ====================
 function switchTab(tab) {
+  try {
   document.querySelectorAll('.tab').forEach((t,i) => {
     const tabs = ['dashboard','card','consume','member','receipt'];
     t.classList.toggle('active', tabs[i] === tab);
@@ -1506,48 +1703,62 @@ function switchTab(tab) {
   if (tab === 'receipt') setReceiptType(currentReceiptType);
   if (tab === 'consume') populateMemberSelects();
   if (tab === 'card') populateMemberSelects();
+  } catch(e) { alert('switchTab错误:'+e.message); }
 }
 
 // ==================== 演示数据 ====================
-function loadDemoData() {
-  // 强制重置演示数据以确保凭证模板一致
-  localStorage.removeItem('members');
-  localStorage.removeItem('transactions');
-  localStorage.removeItem('cardRecords');
-  localStorage.removeItem('seq');
+async function loadDemoData() {
+  // 清空 IndexedDB 并重置演示数据
   store = { members: [], transactions: [], cardRecords: [], seq: 0 };
 
-  const cardDate = '2026 06-02 20:20';
-  const consumeDate = '2026 06 02 20:47:02';
+  const cardDate = '2026-06-02 20:20:00';
+  const consumeDate = '2026-06-02 20:47:02';
   const m1 = {
-    id: 'm_demo1', name: '李女士', phone: '139****5756', gender: '女', address: '',
+    id: 'm_demo1', name: '李女士', phone: '13912345756', cardNo: '8860001', gender: '女', address: '',
     balance: 1138.10, totalCharged: 1000, totalConsumed: 61.90,
     createdAt: cardDate, validity: '无限期'
   };
   store.members.push(m1);
   store.cardRecords.push({
-    id: 'cr_demo1', memberId: m1.id, memberName: '李女士', phone: '139****5756',
+    id: 'cr_demo1', memberId: m1.id, memberName: '李女士', phone: '13912345756', cardNo: '8860001',
     type: 'new', pkgName: '充1000送200', amount: 1000, gift: 200, fee: 0,
     balance: 1200, operator: '1015', createdAt: cardDate, validity: '无限期'
   });
   store.transactions.push({
-    id: 't_demo1', seq: 'X00014', memberId: m1.id, memberName: '李女士', phone: '139****5756',
+    id: 't_demo1', seq: 'X00014', memberId: m1.id, memberName: '李女士', phone: '13912345756',
     items: [
       { name: '西装 羊毛', color: '米色', svc: '普洗', price: 42, qty: 1, flaw: '红渍|咖啡渍|黑渍|勾丝|污渍|磨顶' },
       { name: '西装 羊毛', color: '浅灰色', svc: '', price: 19.90, qty: 1, flaw: '勾丝|污渍|磨顶' }
     ],
     count: 2, total: 61.90, prevBalance: 1200, balance: 1138.10,
     operator: '1015', storeNo: '1015', shopNo: '0015',
-    pickupDate: '2026 06 05 20:46',
+    pickupDate: '2026-06-05 20:46:00',
     createdAt: consumeDate
   });
   store.seq = 14;
-  saveStore();
+  await saveStore();
 }
 
 // ==================== 启动 ====================
-loadDemoData();
-init();
+async function bootstrap() {
+  try {
+    await initDB();
+    await loadStore();
+    // 若 IndexedDB 中无数据（全新安装），加载演示数据
+    if (store.members.length === 0 && store.transactions.length === 0) {
+      await loadDemoData();
+    }
+  } catch(e) {
+    // IndexedDB 初始化失败，降级到 localStorage
+    store.members      = JSON.parse(localStorage.getItem('members') || '[]');
+    store.transactions = JSON.parse(localStorage.getItem('transactions') || '[]');
+    store.cardRecords  = JSON.parse(localStorage.getItem('cardRecords') || '[]');
+    store.seq          = parseInt(localStorage.getItem('seq') || '0');
+  }
+  init();
+}
+
+bootstrap();
 </script>
 </body>
 </html>
